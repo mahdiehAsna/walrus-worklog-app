@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.worklog-env
+worklog-data/
+.DS_Store

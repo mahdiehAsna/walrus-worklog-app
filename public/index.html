@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Walrus Worklog</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="brand">Walrus Worklog</div>
+      <h1>Proof‑of‑Worklog</h1>
+      <p class="sub">Write a short update, store it on Walrus mainnet, and keep an immutable trail.</p>
+      <div class="status" id="status">Checking wallet…</div>
+    </section>
+
+    <section class="card">
+      <form id="worklog-form">
+        <label>
+          Title (optional)
+          <input type="text" name="title" placeholder="e.g. Shipped landing page" maxlength="120" />
+        </label>
+        <label>
+          Worklog
+          <textarea name="text" rows="6" placeholder="What did you do today?" required></textarea>
+        </label>
+        <div class="row">
+          <label>
+            Store for epochs
+            <input type="number" name="epochs" value="3" min="1" max="500" />
+          </label>
+          <button type="submit">Store on Walrus</button>
+        </div>
+      </form>
+      <div class="note">Mainnet fees apply. Each entry is stored as a Walrus blob.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Recent entries</h2>
+        <button id="refresh">Refresh</button>
+      </div>
+      <div id="logs" class="logs"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
