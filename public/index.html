@@ -3,47 +3,124 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Walrus Worklog</title>
+  <title>Walrus Ticket Board</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <main class="page">
     <section class="hero">
-      <div class="brand">Walrus Worklog</div>
-      <h1>Proof‑of‑Worklog</h1>
-      <p class="sub">Write a short update, store it on Walrus mainnet, and keep an immutable trail.</p>
+      <div class="brand">Walrus Ticket Board</div>
+      <h1>Linear‑lite, but on Walrus</h1>
+      <p class="sub">Create tickets, update status, and keep immutable history on Walrus mainnet.</p>
       <div class="status" id="status">Checking wallet…</div>
     </section>
 
     <section class="card">
-      <form id="worklog-form">
+      <h2>Create ticket</h2>
+      <form id="ticket-form">
+        <div class="grid-2">
+          <label>
+            Title
+            <input type="text" name="title" placeholder="e.g. Implement API" maxlength="120" required />
+          </label>
+          <label>
+            Status
+            <select name="status">
+              <option value="todo">To do</option>
+              <option value="in_progress">In progress</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+        </div>
         <label>
-          Title (optional)
-          <input type="text" name="title" placeholder="e.g. Shipped landing page" maxlength="120" />
+          Description
+          <textarea name="description" rows="4" placeholder="Details…"></textarea>
         </label>
-        <label>
-          Worklog
-          <textarea name="text" rows="6" placeholder="What did you do today?" required></textarea>
-        </label>
-        <div class="row">
+        <div class="grid-3">
+          <label>
+            Tags (comma separated)
+            <input type="text" name="tags" placeholder="frontend, walrus" />
+          </label>
+          <label>
+            Priority
+            <select name="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
           <label>
             Store for epochs
             <input type="number" name="epochs" value="3" min="1" max="500" />
           </label>
-          <button type="submit">Store on Walrus</button>
         </div>
+        <button type="submit">Create ticket</button>
       </form>
-      <div class="note">Mainnet fees apply. Each entry is stored as a Walrus blob.</div>
+      <div class="note">Mainnet fees apply. Each update writes a new Walrus blob.</div>
     </section>
 
-    <section class="card">
-      <div class="card-head">
-        <h2>Recent entries</h2>
-        <button id="refresh">Refresh</button>
+    <section class="board">
+      <div class="column">
+        <div class="col-head">To do</div>
+        <div id="col-todo" class="col-body"></div>
       </div>
-      <div id="logs" class="logs"></div>
+      <div class="column">
+        <div class="col-head">In progress</div>
+        <div id="col-in_progress" class="col-body"></div>
+      </div>
+      <div class="column">
+        <div class="col-head">Done</div>
+        <div id="col-done" class="col-body"></div>
+      </div>
     </section>
   </main>
+
+  <div id="drawer" class="drawer hidden">
+    <div class="drawer-card">
+      <div class="drawer-head">
+        <h2>Edit ticket</h2>
+        <button id="close-drawer" class="ghost">Close</button>
+      </div>
+      <form id="edit-form">
+        <input type="hidden" name="id" />
+        <label>
+          Title
+          <input type="text" name="title" required />
+        </label>
+        <label>
+          Description
+          <textarea name="description" rows="6"></textarea>
+        </label>
+        <div class="grid-2">
+          <label>
+            Status
+            <select name="status">
+              <option value="todo">To do</option>
+              <option value="in_progress">In progress</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+          <label>
+            Priority
+            <select name="priority">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          Tags (comma separated)
+          <input type="text" name="tags" />
+        </label>
+        <label>
+          Store for epochs
+          <input type="number" name="epochs" value="3" min="1" max="500" />
+        </label>
+        <button type="submit">Save update</button>
+      </form>
+    </div>
+  </div>
 
   <script src="/app.js"></script>
 </body>

@@ -1,12 +1,12 @@
 :root {
-  --bg: #f6f2ea;
+  --bg: #f4f0e6;
   --ink: #141414;
   --accent: #0c7c59;
   --accent-2: #0a5e44;
   --card: #fffaf2;
   --muted: #6b5f52;
   --border: #e7dccd;
-  --shadow: 0 10px 30px rgba(20, 20, 20, 0.08);
+  --shadow: 0 12px 30px rgba(20, 20, 20, 0.08);
   --radius: 16px;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --sans: "Space Grotesk", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
@@ -25,15 +25,15 @@ body {
 }
 
 .page {
-  max-width: 880px;
-  margin: 48px auto 80px;
+  max-width: 1100px;
+  margin: 40px auto 80px;
   padding: 0 20px;
   display: grid;
   gap: 20px;
 }
 
 .hero {
-  padding: 24px 24px 8px;
+  padding: 18px 10px 6px;
 }
 
 .brand {
@@ -49,6 +49,8 @@ h1 {
   font-size: 40px;
   line-height: 1.05;
 }
+
+h2 { margin: 0 0 12px; }
 
 .sub {
   margin: 0 0 12px;
@@ -82,7 +84,7 @@ label {
   margin-bottom: 14px;
 }
 
-input, textarea {
+input, textarea, select {
   width: 100%;
   font-family: inherit;
   border: 1px solid var(--border);
@@ -91,12 +93,6 @@ input, textarea {
   background: #fff;
   color: var(--ink);
   font-size: 14px;
-}
-
-.row {
-  display: flex;
-  gap: 12px;
-  align-items: flex-end;
 }
 
 button {
@@ -112,6 +108,11 @@ button {
 
 button:hover { background: var(--accent-2); }
 button:active { transform: translateY(1px); }
+button.ghost {
+  background: transparent;
+  color: var(--accent-2);
+  border: 1px solid var(--border);
+}
 
 .note {
   margin-top: 6px;
@@ -119,44 +120,118 @@ button:active { transform: translateY(1px); }
   color: var(--muted);
 }
 
-.card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.logs {
-  margin-top: 12px;
+.grid-2 {
   display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
   gap: 12px;
 }
 
-.log {
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1.2fr 0.6fr 0.6fr;
+  gap: 12px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.column {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   padding: 12px;
+  min-height: 240px;
+  box-shadow: var(--shadow);
+}
+
+.col-head {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.col-body {
+  display: grid;
+  gap: 10px;
+}
+
+.ticket {
+  padding: 10px;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: #fff;
+  cursor: pointer;
 }
 
-.log h3 {
+.ticket h3 {
   margin: 0 0 6px;
-  font-size: 16px;
+  font-size: 15px;
 }
 
-.log .meta {
+.ticket .meta {
   font-size: 12px;
   color: var(--muted);
-  margin-bottom: 8px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
-.log .mono {
-  font-family: var(--mono);
-  font-size: 12px;
-  word-break: break-all;
+.sync {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
-@media (max-width: 640px) {
-  h1 { font-size: 30px; }
-  .row { flex-direction: column; align-items: stretch; }
-  button { width: 100%; }
+.sync.queued { background: #fff3d6; border-color: #f0d29d; }
+.sync.syncing { background: #e6f2ff; border-color: #bcd9f5; }
+.sync.confirmed { background: #e7f7ee; border-color: #b8e2c6; }
+.sync.failed { background: #ffe7e7; border-color: #f5bcbc; }
+
+.tag {
+  background: #eef3ef;
+  border: 1px solid #d6e3dd;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.priority {
+  font-weight: 700;
+  color: var(--accent-2);
+}
+
+.drawer {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 20, 0.4);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.drawer.hidden { display: none; }
+
+.drawer-card {
+  width: min(720px, 96vw);
+  background: white;
+  border-radius: 18px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 920px) {
+  .board { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
 }
