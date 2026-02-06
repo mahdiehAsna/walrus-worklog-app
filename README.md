@@ -1,12 +1,14 @@
-# Walrus Worklog App
+# Sealboard
 
-Tiny local web app to store proof‑of‑worklog entries on Walrus mainnet.
+A tiny Linear‑lite ticket board backed by Walrus mainnet. Create tickets, update status, and keep immutable history with a fast, optimistic UI.
 
 ## What it does
-- Runs a small local UI at `http://127.0.0.1:4317`
-- Stores each entry as a Walrus blob
-- Writes a local log to `worklog-data/logs.jsonl`
-- Sets metadata attributes on the blob (title, worklog_id, date_utc, filename)
+- Local web UI at `http://127.0.0.1:4317`
+- Tickets with title, description, status, tags, priority
+- Immutable history: each update writes a new Walrus blob
+- Optimistic UI: tickets appear instantly and sync in the background
+- Local index at `worklog-data/tickets.json`
+- History log at `worklog-data/tickets-history.jsonl`
 
 ## Prereqs
 - macOS (Apple Silicon)
@@ -24,9 +26,9 @@ http://127.0.0.1:4317
 
 ## Notes
 - Mainnet fees apply.
-- If you see RPC sync errors, retry or switch to another mainnet RPC.
+- If you see RPC sync errors, the UI will show `queued/syncing/confirmed/failed` as Walrus catches up.
 
 ## Structure
-- `server.py` — local HTTP server + Walrus CLI calls
+- `server.py` — local HTTP server + Walrus CLI calls + background sync worker
 - `public/` — UI (HTML/CSS/JS)
-- `worklog-data/` — local logs + stored text files (gitignored)
+- `worklog-data/` — local logs + stored ticket blobs (gitignored)
